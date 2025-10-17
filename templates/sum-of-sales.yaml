@@ -1,0 +1,31 @@
+id: sum-of-sales
+brief: Publish a single-page site that fetches data.csv from attachments, sums its sales column, sets the title to "Sales Summary {{ seed }}", displays the total inside #total-sales, and loads Bootstrap 5 from jsdelivr.
+attachments:
+  - name: data.csv
+    url: data:text/csv;base64,placeholder
+checks:
+  - "Page title equals 'Sales Summary {{ seed }}'"
+  - "Bootstrap 5 CSS loaded from jsdelivr"
+  - "Element #total-sales exists and displays numeric value"
+  - "Total sales calculation is accurate"
+round2:
+  - brief: Add a Bootstrap table #product-sales that lists each product with its total sales and keeps #total-sales accurate after render.
+    checks:
+      - "Table #product-sales exists with proper Bootstrap classes"
+      - "Table has at least one row in tbody"
+      - "Sum of product sales matches #total-sales value"
+  
+  - brief: Introduce a currency select #currency-picker that converts the computed total using rates.json from attachments and mirrors the active currency inside #total-currency.
+    attachments:
+      - name: rates.json
+        url: data:application/json;base64,placeholder
+    checks:
+      - "Select #currency-picker exists with USD option"
+      - "Element #total-currency displays current currency"
+      - "Currency conversion works correctly"
+  
+  - brief: Allow filtering by region via #region-filter, update #total-sales with the filtered sum, and set data-region on that element to the active choice.
+    checks:
+      - "Select #region-filter exists"
+      - "Element #total-sales has data-region attribute"
+      - "Filtering updates the total correctly"
